@@ -19,9 +19,13 @@ namespace tool_madlen\privacy;
 /**
  * Privacy provider for tool_madlen.
  *
- * The plugin only configures a core External tool (mod_lti) type and stores no
- * personal data. Data sent to Madlen during LTI launches is governed by mod_lti's
- * own privacy settings and provider.
+ * The plugin stores no personal data and sends none. It only changes the state of a
+ * core External tool (mod_lti) type. Its one outgoing request is a HEAD request to the
+ * Madlen registration link the admin pasted, which carries the one-time invite code and
+ * nothing about any user. The registration itself is core LTI Advantage dynamic
+ * registration (site-level tool data only). Personal data sent to Madlen during LTI
+ * launches (name, email, roles) is sent by mod_lti, controlled by the tool's privacy
+ * settings in Manage tools and declared by mod_lti's own privacy provider.
  *
  * @package    tool_madlen
  * @copyright  2026 Madlen <https://madlen.io>
