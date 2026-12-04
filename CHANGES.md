@@ -1,5 +1,12 @@
 # Changes
 
+## 1.0.0 (2026-12-05)
+
+- First stable release for Moodle Marketplace. No code changes since 0.1.2.
+- Verified end to end against Madlen production (`api.madlen.io`): a registration link created
+  by Madlen registered a new site-level LTI 1.3 tool in Moodle 5.3, the Connect Madlen page
+  activated it, and Madlen appeared in the teachers' activity chooser.
+
 ## 0.1.2 (2026-12-04)
 
 - Behat tests for the Connect Madlen page: the page opens, a link that is not a Madlen
