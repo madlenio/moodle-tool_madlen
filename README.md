@@ -13,7 +13,7 @@ activates the new tool and shows it in the activity chooser with one button.
 
 ## Requirements
 
-- Moodle 4.5 LTS or later (tested on 4.5 and 5.3).
+- Moodle 4.5 LTS to 5.3 (tested on 4.5, 5.1 and 5.3).
 - The core External tool activity (mod_lti) enabled.
 - A Madlen registration link (or invite code). Ask Madlen for one at support@madlen.io.
 - The Moodle server must be able to reach `https://api.madlen.io` over HTTPS.
@@ -65,9 +65,30 @@ https://madlen.io/privacy-policy/
 
 - Coding style: [moodle-cs](https://github.com/moodlehq/moodle-cs).
 - `.github/workflows/moodle-ci.yml` runs [moodle-plugin-ci](https://moodlehq.github.io/moodle-plugin-ci/)
-  (PHP lint, phpcs, phpdoc, validate, savepoints, mustache, grunt, PHPUnit) on every push and
-  pull request, on Moodle 4.5 to 5.3 with PostgreSQL and MariaDB.
+  (PHP lint, phpcs, phpdoc, validate, savepoints, mustache, grunt, PHPUnit and Behat) on every push
+  and pull request, on Moodle 4.5 to 5.3 with PostgreSQL and MariaDB.
+- Tests: PHPUnit in `tests/registration_test.php`, Behat in `tests/behat/`. The data generator
+  (`tests/generator/`) creates a Madlen External tool in the state core dynamic registration leaves
+  it in, so the tests never call Madlen.
 - `amd/build` is generated with `grunt amd`; do not edit it by hand.
+
+### Releasing
+
+1. Update `version.php` (`$plugin->version` and `$plugin->release`) and add the release to
+   `CHANGES.md`. Commit, wait for CI to pass.
+2. Tag the release and build the ZIP from the tag. `git archive` leaves out the files marked
+   `export-ignore` in `.gitattributes`, and `--prefix=madlen/` gives the ZIP the top-level `madlen/`
+   folder that Moodle's plugin installer expects:
+
+   ```bash
+   git tag -a v0.1.2 -m "tool_madlen 0.1.2"
+   git push origin v0.1.2
+   git archive --format=zip --prefix=madlen/ -o tool_madlen-0.1.2.zip v0.1.2
+   unzip -l tool_madlen-0.1.2.zip | head   # every path starts with madlen/
+   ```
+
+3. Upload the ZIP as a new version in the Moodle Plugins Directory. Do not build the ZIP with
+   Finder or macOS `zip`/`tar`: they add `__MACOSX/` and `._*` files that break the plugin.
 
 ## Support
 
