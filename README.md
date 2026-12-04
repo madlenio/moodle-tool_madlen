@@ -61,6 +61,19 @@ email with tool"), which is covered by mod_lti's own privacy provider. Madlen us
 email to create the student's or teacher's Madlen account. Madlen's privacy notice:
 https://madlen.io/privacy-policy/
 
+## Security notes for site administrators
+
+- **One Moodle, several schools.** Dynamic registration links every deployment of your Moodle site to
+  the one Madlen school that issued the invite. If one Moodle hosts several schools (Moodle Workplace
+  tenants, a shared hosted Moodle), do not use dynamic registration. Ask Madlen (support@madlen.io)
+  for a manual registration so that each tenant's deployment is linked to the right school.
+- **"Log in as".** Madlen trusts your Moodle to say who the user is. An administrator who uses
+  "Log in as" on a linked teacher or student and then opens a Madlen activity is signed in to Madlen
+  as that person. Give the "Log in as" capability only to administrators you would trust with your
+  teachers' Madlen accounts.
+
+To report a security problem, see `SECURITY.md`.
+
 ## Development
 
 - Coding style: [moodle-cs](https://github.com/moodlehq/moodle-cs).

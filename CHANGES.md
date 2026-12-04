@@ -6,7 +6,8 @@
   registration link is refused, and a registered Madlen tool is activated. A test data generator
   creates the tool, so tests do not contact Madlen.
 - CI runs the Behat tests, pins every GitHub Action to a commit and verifies the Composer download.
-- `SECURITY.md` explains how to report a vulnerability.
+- `SECURITY.md` explains how to report a vulnerability. README has security notes for site
+  administrators: sites that host several schools, and "Log in as".
 
 ## 0.1.1 (2026-12-03)
 
