@@ -19,7 +19,7 @@
  *
  * @package    tool_madlen
  * @category   test
- * @copyright  2026 Madlen <https://madlen.io>
+ * @copyright  2026 Madlen Technology Ltd <https://madlen.io>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class behat_tool_madlen_generator extends behat_generator_base {

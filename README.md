@@ -111,4 +111,4 @@ To report a security problem, see `SECURITY.md`.
 
 ## License
 
-2026 Madlen. GNU GPL v3 or later; see `LICENSE`.
+2026 Madlen Technology Ltd. GNU GPL v3 or later; see `LICENSE`.

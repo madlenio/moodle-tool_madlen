@@ -20,7 +20,7 @@
  * posts {subject: 'org.imsglobal.lti.close'} to its parent when it is done.
  *
  * @module     tool_madlen/registration
- * @copyright  2026 Madlen <https://madlen.io>
+ * @copyright  2026 Madlen Technology Ltd <https://madlen.io>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 

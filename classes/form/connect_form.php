@@ -26,7 +26,7 @@ require_once($CFG->libdir . '/formslib.php');
  * "Connect Madlen" form: one field for the registration URL or invite code.
  *
  * @package    tool_madlen
- * @copyright  2026 Madlen <https://madlen.io>
+ * @copyright  2026 Madlen Technology Ltd <https://madlen.io>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class connect_form extends \moodleform {

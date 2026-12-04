@@ -28,7 +28,7 @@ namespace tool_madlen\privacy;
  * settings in Manage tools and declared by mod_lti's own privacy provider.
  *
  * @package    tool_madlen
- * @copyright  2026 Madlen <https://madlen.io>
+ * @copyright  2026 Madlen Technology Ltd <https://madlen.io>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements \core_privacy\local\metadata\null_provider {

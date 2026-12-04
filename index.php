@@ -18,7 +18,7 @@
  * "Connect Madlen" admin page.
  *
  * @package    tool_madlen
- * @copyright  2026 Madlen <https://madlen.io>
+ * @copyright  2026 Madlen Technology Ltd <https://madlen.io>
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
