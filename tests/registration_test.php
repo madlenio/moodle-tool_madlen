@@ -73,8 +73,9 @@ final class registration_test extends \advanced_testcase {
         global $DB;
         $this->resetAfterTest();
 
-        $madlenid = $this->create_type('api.madlen.io', LTI_TOOL_STATE_PENDING);
-        $otherid = $this->create_type('tool.example.com', LTI_TOOL_STATE_PENDING);
+        $generator = $this->getDataGenerator()->get_plugin_generator('tool_madlen');
+        $madlenid = (int)$generator->create_tool_type(['domain' => 'api.madlen.io'])->id;
+        $otherid = (int)$generator->create_tool_type(['domain' => 'tool.example.com'])->id;
 
         $tools = registration::get_madlen_tools();
         $this->assertSame([$madlenid], array_keys($tools));
@@ -98,31 +99,5 @@ final class registration_test extends \advanced_testcase {
         $this->expectException(\moodle_exception::class);
         $this->expectExceptionMessage(get_string('errornotmadlentool', 'tool_madlen'));
         registration::enable($otherid);
-    }
-
-    /**
-     * Create a site-level LTI 1.3 tool type the way dynamic registration does.
-     *
-     * @param string $domain Tool domain.
-     * @param int $state Tool state.
-     * @return int Type id.
-     */
-    private function create_type(string $domain, int $state): int {
-        $type = (object)[
-            'state' => $state,
-            'course' => SITEID,
-            'baseurl' => 'https://' . $domain . '/launch',
-            'tooldomain' => $domain,
-            'ltiversion' => LTI_VERSION_1P3,
-            'clientid' => random_string(15),
-            'coursevisible' => LTI_COURSEVISIBLE_PRECONFIGURED,
-        ];
-        $config = (object)[
-            'lti_typename' => 'Tool ' . $domain,
-            'lti_toolurl' => $type->baseurl,
-            'lti_ltiversion' => LTI_VERSION_1P3,
-            'lti_coursevisible' => LTI_COURSEVISIBLE_PRECONFIGURED,
-        ];
-        return lti_add_type($type, $config);
     }
 }
