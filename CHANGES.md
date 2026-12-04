@@ -1,5 +1,13 @@
 # Changes
 
+## 0.1.2 (2026-12-04)
+
+- Behat tests for the Connect Madlen page: the page opens, a link that is not a Madlen
+  registration link is refused, and a registered Madlen tool is activated. A test data generator
+  creates the tool, so tests do not contact Madlen.
+- CI runs the Behat tests, pins every GitHub Action to a commit and verifies the Composer download.
+- `SECURITY.md` explains how to report a vulnerability.
+
 ## 0.1.1 (2026-12-03)
 
 - Uninstalling clears the plugin's icon from Madlen External tools, so they do not show a broken image.
